@@ -1,0 +1,140 @@
+{
+  "name": "create-rexpo-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script/src/index.js",
+  "bin": {
+    "rexpo": "script/cli/index.js"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0"
+  },
+  "scripts": {
+    "rexpo": "node script/cli/index.js",
+    "dev": "node script/src/index.js dev",
+    "start": "node script/src/index.js start",
+    "deps": "node script/src/index.js deps",
+    "convert": "node script/src/index.js convert",
+    "convert:once": "node script/src/index.js convert --once",
+    "sync": "node script/src/index.js sync",
+    "sync:web": "node script/src/index.js sync --web",
+    "sync:app": "node script/src/index.js sync --expo",
+    "sync:react": "node script/src/index.js sync --web --from-template",
+    "sync:expo": "node script/src/index.js sync --expo --from-template",
+    "doctor": "cd template/expo && pnpm doctor",
+    "expo:update": "node script/src/index.js expo:update",
+    "expoupdate":"node script/src/index.js expo:update",
+    "android": "cd template/expo && pnpm android",
+    "ios": "cd template/expo && pnpm ios",
+    "web": "cd template/expo && pnpm web",
+    "start:web": "cd template/expo && pnpm start:web",
+    "start:clear": "cd template/expo && pnpm start:clear",
+    "start:tunnel": "cd template/expo && pnpm start:tunnel",
+    "lint": "cd template/expo && pnpm lint",
+    "test": "node --test \"script/**/*.test.js\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "react": [
+    {
+      "name": "react",
+      "private": true,
+      "version": "0.0.0",
+      "type": "module",
+      "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "@tailwindcss/vite": "^4.3.3",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-router-dom": "^7.9.0",
+        "tailwindcss": "^4.3.3",
+        "react-native-svg": "15.15.4"
+      },
+      "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^24.13.3",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.4",
+        "@vitejs/plugin-react": "^6.1.0",
+        "eslint": "^10.9.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.4",
+        "globals": "^17.11.0",
+        "typescript": "~6.0.2",
+        "typescript-eslint": "^8.67.0",
+        "vite": "^8.2.2"
+      }
+    }
+  ],
+  "expo": [
+    {
+      "name": "my-app",
+      "main": "expo-router/entry",
+      "version": "1.0.0",
+      "scripts": {
+        "start": "expo start",
+        "start:web": "expo start --web",
+        "start:clear": "expo start --clear",
+        "start:tunnel": "expo start --tunnel",
+        "android": "expo run:android",
+        "android:build": "eas build --platform android",
+        "ios": "expo run:ios",
+        "ios:build": "eas build --platform ios",
+        "web": "expo start --web",
+        "web:build": "expo export --platform web",
+        "lint": "expo lint",
+        "doctor": "expo doctor",
+        "prebuild": "expo prebuild",
+        "prebuild:clean": "expo prebuild --clean",
+        "reset-project": "node ./scripts/reset-project.js",
+        "lint:fix": "expo lint --fix",
+        "typecheck": "tsc --noEmit"
+      },
+      "dependencies": {
+        "@expo/vector-icons": "^15.0.3",
+        "@react-navigation/bottom-tabs": "^7.4.0",
+        "@react-navigation/elements": "^2.6.3",
+        "@react-navigation/native": "^7.1.8",
+        "expo": "~57.0.22",
+        "expo-constants": "~57.0.18",
+        "expo-font": "~57.0.4",
+        "expo-haptics": "~57.0.3",
+        "expo-image": "~57.0.5",
+        "expo-linking": "~57.0.10",
+        "expo-router": "~57.0.21",
+        "expo-splash-screen": "~57.0.9",
+        "expo-status-bar": "~57.0.1",
+        "expo-symbols": "~57.0.3",
+        "expo-system-ui": "~57.0.4",
+        "expo-web-browser": "~57.0.3",
+        "nativewind": "^4.2.6",
+        "react": "19.2.3",
+        "react-dom": "19.2.3",
+        "react-native": "0.86.3",
+        "react-native-css-interop": "^0.2.6",
+        "react-native-gesture-handler": "~2.32.0",
+        "react-native-reanimated": "4.5.1",
+        "react-native-safe-area-context": "~5.7.0",
+        "react-native-screens": "~4.26.2",
+        "react-native-web": "~0.21.0",
+        "react-native-worklets": "0.10.1",
+        "tailwindcss": "3.4.17",
+        "react-native-svg": "15.15.4"
+      },
+      "devDependencies": {
+        "@types/react": "~19.2.18",
+        "eslint": "^9.25.0",
+        "eslint-config-expo": "~57.0.2",
+        "typescript": "~6.0.3"
+      },
+      "private": true
+    }
+  ]
+}
